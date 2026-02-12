@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAYKO 2026 | کۆگای ئامرازەکان</title>
+    
+    <!-- هێنانەناوەی فۆنتی کوردی و مۆدێرن -->
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;400;700&family=Orbitron:wght@400;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --secondary: #9d50bb;
+            --bg: #020205;
+            --card-bg: rgba(20, 20, 30, 0.7);
+            --glow: rgba(0, 242, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #fff;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 5% 10%, rgba(157, 80, 187, 0.1) 0%, transparent 40%),
+                radial-gradient(circle at 95% 90%, rgba(0, 242, 255, 0.1) 0%, transparent 40%);
+        }
+
+        nav {
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(2, 2, 5, 0.95);
+            border-bottom: 1px solid rgba(0, 242, 255, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-shadow: 0 0 10px var(--glow);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Orbitron', 'Vazirmatn', sans-serif;
+            font-size: 3rem;
+            background: linear-gradient(to left, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .tools-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 20px 5% 60px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.4s;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+        }
+
+        .category {
+            font-size: 0.7rem;
+            color: var(--secondary);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            border: none;
+            border-radius: 12px;
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: #0a0a12;
+            width: 100%;
+            max-width: 500px;
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid var(--primary);
+            position: relative;
+            text-align: right;
+        }
+
+        .termux-code {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            margin: 20px 0;
+            direction: ltr;
+            border: 1px solid #333;
+        }
+
+        .close { position: absolute; top: 20px; left: 25px; color: #555; font-size: 2rem; cursor: pointer; }
+
+        footer { text-align: center; padding: 40px; color: #444; border-top: 1px solid rgba(255,255,255,0.03); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">SAYKO</div>
+        <div style="font-weight: bold; color: #444;">TERMINAL TOOLS</div>
+    </nav>
+
+    <div class="hero">
+        <h1>کۆگای ئامرازەکانی ٢٠٢٦</h1>
+        <p>باشترین ٢٥ ئامرازی تێرموکس و مۆبایل بۆ پاراستن و دزەکردن.</p>
+    </div>
+
+    <div class="tools-container" id="toolsGrid"></div>
+
+    <div id="toolModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="mTitle" style="font-family:Orbitron; color:var(--primary);">Tool Name</h3>
+            <p id="mDesc" style="margin-top:10px; color:#ccc;"></p>
+            <div style="margin-top:20px; font-weight:bold; color:var(--secondary);">کۆدی تێرموکس:</div>
+            <div class="termux-code" id="mCode"></div>
+            <a href="#" id="mLink" target="_blank" class="btn" style="display:block; text-align:center; text-decoration:none;">کردنەوەی GitHub</a>
+        </div>
+    </div>
+
+    <footer>
+        SAYKO TECHNOLOGY &copy; 2026
+    </footer>
+
+    <script>
+        const tools = [
+            { name: "IP-Tracer", cat: "IP Tracker", desc: "دۆزینەوەی زانیاری تەواو و شوێنی ئایپی.", code: "git clone https://github.com/rajkumardusad/IP-Tracer\ncd IP-Tracer\nsh install", link: "https://github.com/rajkumardusad/IP-Tracer" },
+            { name: "Zphisher", cat: "Phishing", desc: "بەهێزترین ئامرازی فیشینگ بۆ سۆشیاڵ میدیا.", code: "git clone https://github.com/htr-tech/zphisher\ncd zphisher\nbash zphisher.sh", link: "https://github.com/htr-tech/zphisher" },
+            { name: "Hydra", cat: "Brute Force", desc: "شکاندنی پاسوۆردی ڕیمۆت وەک SSH و FTP.", code: "pkg install hydra\nhydra -h", link: "https://github.com/vanhauser-thc/thc-hydra" },
+            { name: "Sqlmap", cat: "Web Attack", desc: "دۆزینەوەی کەلێنی SQL لە سایتەکان.", code: "git clone https://github.com/sqlmapproject/sqlmap\npython3 sqlmap.py", link: "https://github.com/sqlmapproject/sqlmap" },
+            { name: "Nmap", cat: "Scanner", desc: "سکانکردنی پۆرت و خزمەتگوزارییەکان.", code: "pkg install nmap\nnmap -v", link: "https://github.com/nmap/nmap" },
+            { name: "Seeker", cat: "IP Tracker", desc: "دۆزینەوەی شوێنی وردی مۆبایل بە لێنک.", code: "git clone https://github.com/thewhiteh4t/seeker\npython3 seeker.py", link: "https://github.com/thewhiteh4t/seeker" },
+            { name: "SocialBox", cat: "Brute Force", desc: "بڕوت فۆرس بۆ فەیسبووک و ئینستاگرام.", code: "git clone https://github.com/Samsesh/SocialBox\nbash install.sh", link: "https://github.com/Samsesh/SocialBox" },
+            { name: "Sherlock", cat: "OSINT", desc: "گەڕان بەدوای ناوی کەسێک لە سۆشیاڵ میدیا.", code: "git clone https://github.com/sherlock-project/sherlock\npython3 sherlock.py", link: "https://github.com/sherlock-project/sherlock" },
+            { name: "PhoneInfoga", cat: "OSINT", desc: "زانیاری ورد لەسەر هەر ژمارە مۆبایلێک.", code: "git clone https://github.com/sundowndev/phoneinfoga\n./phoneinfoga scan", link: "https://github.com/sundowndev/phoneinfoga" },
+            { name: "TBomb", cat: "Spammer", desc: "ناردنی نامەی بێزارکەر (SMS Bombing).", code: "git clone https://github.com/TheSpeedX/TBomb\nbash TBomb.sh", link: "https://github.com/TheSpeedX/TBomb" },
+            { name: "Slowloris", cat: "DDOS", desc: "هێرشی ڕاگرتنی سێرڤەری سایتەکان.", code: "git clone https://github.com/gkbrk/slowloris\npython3 slowloris.py", link: "https://github.com/gkbrk/slowloris" },
+            { name: "Instahack", cat: "Brute Force", desc: "تایبەت بە شکاندنی پاسوۆردی ئینستاگرام.", code: "git clone https://github.com/fuck3erboy/instahack\nbash setup", link: "https://github.com/fuck3erboy/instahack" },
+            { name: "Metasploit", cat: "Framework", desc: "گەورەترین فڕەیمۆرک بۆ هاک و دزەکردن.", code: "pkg install metasploit\nmsfconsole", link: "https://github.com/rapid7/metasploit-framework" },
+            { name: "RedHawk", cat: "Scanner", desc: "کۆکردنەوەی زانیاری تەواو لەسەر سایت.", code: "git clone https://github.com/Tuhinshubhra/RED_HAWK\nphp rhawk.php", link: "https://github.com/Tuhinshubhra/RED_HAWK" },
+            { name: "Nikto", cat: "Web Scan", desc: "سکانکردنی سێرڤەری وێب بۆ لاوازی.", code: "pkg install nikto\nnikto -h", link: "https://github.com/sullo/nikto" },
+            { name: "Admin Finder", cat: "Web Attack", desc: "دۆزینەوەی پەڕەی ئەدمینی هەر سایتێک.", code: "git clone https://github.com/thelinuxchoice/admin-panel-finder\npython2 admin-panel-finder.py", link: "https://github.com/thelinuxchoice/admin-panel-finder" },
+            { name: "SayCheese", cat: "Phishing", desc: "گرتنی وێنەی کامێرا بە ناردنی لێنک.", code: "git clone https://github.com/thelinuxchoice/saycheese\nbash saycheese.sh", link: "https://github.com/thelinuxchoice/saycheese" },
+            { name: "Trape", cat: "Tracking", desc: "تڕاککردنی خەڵک لە ئینتەرنێتدا.", code: "git clone https://github.com/jofpin/trape\npython3 trape.py", link: "https://github.com/jofpin/trape" },
+            { name: "Tool-X", cat: "Installer", desc: "کۆکراوەی ٣٧٠ ئامرازی هاک پێکەوە.", code: "git clone https://github.com/Rajkumrdusad/Tool-X\nsh install.aex", link: "https://github.com/Rajkumrdusad/Tool-X" },
+            { name: "IPdrone", cat: "IP Tracker", desc: "زانیاری وردی ئایپی بە شێوەی گرافیکی.", code: "git clone https://github.com/noob-hackers/ipdrone\npython ipdrone.py", link: "https://github.com/noob-hackers/ipdrone" },
+            { name: "Black-Tool", cat: "All-in-One", desc: "ئامرازێکی گشتگیر بۆ تێرموکس.", code: "git clone https://github.com/BhaiSami/Black-Tool\npython Black-Tool.py", link: "https://github.com/BhaiSami/Black-Tool" },
+            { name: "Th3Inspector", cat: "Info Gather", desc: "کۆکردنەوەی زانیاری پێشکەوتوو.", code: "git clone https://github.com/Moham3dRiahi/Th3Inspector\nbash install.sh", link: "https://github.com/Moham3dRiahi/Th3Inspector" },
+            { name: "Fsociety", cat: "Framework", desc: "ئامرازەکانی زنجیرەی مستەر ڕۆبۆت.", code: "git clone https://github.com/Manisso/fsociety\nbash install.sh", link: "https://github.com/Manisso/fsociety" },
+            { name: "John", cat: "Cracker", desc: "شکاندنی هاش و پاسوۆردە کۆدکراوەکان.", code: "pkg install john\njohn --test", link: "https://github.com/openwall/john" },
+            { name: "IP-FY", cat: "IP Tracker", desc: "زانیاری خێرا لەسەر ناونیشانی ئایپی.", code: "git clone https://github.com/SAYKO-DEV/ip-fy\npython ipfy.py", link: "https://github.com/SAYKO-DEV/ip-fy" }
+        ];
+
+        const grid = document.getElementById('toolsGrid');
+        tools.forEach((tool, index) => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <span class="category">${tool.cat}</span>
+                <h2 style="font-family:Orbitron; margin-bottom:10px;">${tool.name}</h2>
+                <p style="font-size:0.9rem; color:#888;">${tool.desc}</p>
+                <button class="btn" onclick="openModal(${index})">بەکارهێنان</button>
+            `;
+            grid.appendChild(card);
+        });
+
+        function openModal(index) {
+            const tool = tools[index];
+            document.getElementById('mTitle').innerText = tool.name;
+            document.getElementById('mDesc').innerText = tool.desc;
+            document.getElementById('mCode').innerText = tool.code;
+            document.getElementById('mLink').href = tool.link;
+            document.getElementById('toolModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('toolModal').style.display = 'none';
+        }
+
+        window.onclick = (e) => { if(e.target.className === 'modal') closeModal(); }
+    </script>
+</body>
+</html>
